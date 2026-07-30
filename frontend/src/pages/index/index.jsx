@@ -2,8 +2,8 @@
 
 function App() {
     return (
-        <div style={{ backgroundColor: "red" }}>
-            Hello
+        <div>
+            Hello Lab! (joke cause its Hellow world ashahahahaa)
         </div>
     );
 }

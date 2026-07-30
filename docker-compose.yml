@@ -1,0 +1,15 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+  backend:
+    build: ./backend/api
+    ports:
+      - "8000:80"        
+    volumes:
+      - ./backend/api:/var/www/html
