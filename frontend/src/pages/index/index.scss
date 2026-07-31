@@ -1,80 +1,24 @@
-// this is for GLOBAL CSS, meaning each page receives the same colouring, similar layout and so on
-
 :root {
-  --background: rgb(22, 22, 22);
-
-  --header-main-background: transparent;
-  --header-text-color: #651dff;
-  --header-button-color: rgb(212, 212, 212);
-  
-    --header-button-color-active: #651dff;
-
-  --text-main: #651dff;
+  --floating-banner: rgb(30, 30, 30);
+  --floating-banner-border: #651dff;
 }
 
-@font-face { // REGULAR
-  font-family: 'Ranade';
-  src: url('/assets/fonts/Ranade-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+.floating-banner-container {
+  min-height: 500px;
+  padding: 10px;
 
-@font-face { // BOLD ITALIC
-  font-family: 'Ranade';
-  src: url('/assets/fonts/Ranade-BoldItalic.woff2') format('woff2');
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
+  display: flex;
 
-@font-face { // THIN ITALIC
-  font-family: 'Ranade';
-  src: url('/assets/fonts/Ranade-ThinItalic.woff2') format('woff2');
-  font-weight: 100;
-  font-style: italic;
-  font-display: swap;
-}
+  .floating-banner {
+    flex: 1; // this is so the padding sets the limit of where the banner itself can stretch, doesnt go past that limit
+    background: var(--floating-banner);
 
-body {
-  margin: 0px; // required so no extra spaces anywhere
-  font-family: 'Ranade', sans-serif;
-  background-color: var(--background);
-  color: white;
-}
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-.header {
-  overflow: hidden;
-  background-color: var(--header-main-background);
-  padding: 20px 0px;
-  text-align: center;
-  text-decoration: none;
-
-  .header-company-logo-container {
-    color: var(--header-text-color);
-    font-size: 35px;
-    font-weight: 700;
-    font-style: italic;
-    text-decoration: none;
+    border-radius: 5px;
+    border: 5px solid var(--floating-banner-border);
   }
-
-  .header-company-logo:visited,
-  .header-company-logo:active {
-    text-decoration: inherit;
-  }
-
-  div {
-    .header-button {
-      color: var(--header-button-color);
-      text-decoration: none;
-      padding: 0px 15px;
-      margin-top: 100px;
-    }
-
-    .home-header-button {
-      background-color: var(--text-main);
-    }
-  }
-  
-
 }
+

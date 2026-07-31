@@ -2,30 +2,32 @@
 
 import { Link } from 'react-router-dom';
 
-export default function TestRootInsertion() { // name isnt important, but you do need a function, you can use this one to test
+import './index.scss'
+
+export function TestRootInsertion() { // name isnt important, but you do need a function, you can use this one to test
     return (
-        // this is a FRAGMENT "<> </>"(like div, span, section), its a parent element, and is required to surround any another html. 
+        // this is a FRAGMENT "<> </>" (like div, span, section), its a parent element, and is required to surround any another html. 
         // Fragment is used when you dont want extra DOM (document object model) markup (DOM is used for document.getElementById and other objects)
-        <>  <h1>LOADED SUCCESSFULLY</h1> 
-            <div>
-                Hello Lab! (joke cause its Hellow world ashahahahaa)
-            </div>
-        </>
+        <h1>LOADED SUCCESSFULLY</h1> 
     );
 }
 
-export function Index() {
+export default function RenderIndex() {
     return (
         <>
             <header className='header'>
-                <Link to='/' className='header-company-logo-container'>
-                    <a className='header-company-logo'>Ladom</a>
+                <Link to='/' className='header-company-logo'>
+                    Ladom
                 </Link>
 
                 <div>
-                    <Link to='/home' className='header-button'>Home</Link>
+                    <Link to='/home'  className='header-button'>Home</Link>
                     <Link to='/login' className='header-button'>Login</Link>
-                    <Link to='#' className='header-button'>#</Link>
+                    <Link to='/about' className='header-button'>About</Link>
+                </div>
+
+                <div className='floating-banner-container'>
+                    <div className='floating-banner'></div>
                 </div>
             </header>
         </>
