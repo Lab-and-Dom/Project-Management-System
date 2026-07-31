@@ -1,1 +1,52 @@
 // this is for GLOBAL CSS, meaning each page receives the same colouring, similar layout and so on
+
+:root {
+  --background: rgb(22, 22, 22);
+
+  --header-main-background: #651dff;
+
+  --font-main: #651dff;
+}
+
+@font-face { // REGULAR
+  font-family: 'Ranade';
+  src: url('/assets/fonts/Ranade-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face { // BOLD ITALIC
+  font-family: 'Ranade';
+  src: url('/assets/fonts/Ranade-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face { // THIN ITALIC
+  font-family: 'Ranade';
+  src: url('/assets/fonts/Ranade-ThinItalic.woff2') format('woff2');
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+
+body {
+  margin: 0px; // required so no extra spaces anywhere
+  font-family: 'Ranade', sans-serif;
+  background-color: var(--background);
+}
+
+.header {
+  overflow: hidden;
+  background-color: var(--header-main-background);
+  padding: 20px 20px;
+
+  .header-company-logo {
+    color: white;
+    font-size: 35px;
+    font-weight: 100;
+    font-style: italic;
+  }
+}

@@ -1,11 +1,34 @@
 // this is the for the INDEX page
 
-function App() {
+export default function TestRootInsertion() { // name isnt important, but you do need a function, you can use this one to test
     return (
-        <div>
-            Hello Lab! (joke cause its Hellow world ashahahahaa)
-        </div>
+        // this is a FRAGMENT "<> </>"(like div, span, section), its a parent element, and is required to surround any another html. 
+        // Fragment is used when you dont want extra DOM (document object model) markup (DOM is used for document.getElementById and other objects)
+        <>  <h1>LOADED SUCCESSFULLY</h1> 
+            <div>
+                Hello Lab! (joke cause its Hellow world ashahahahaa)
+            </div>
+        </>
     );
 }
 
-export default App;
+export function Index() {
+    return (
+        <>
+            <header className='header'>
+                <a className='header-company-logo'>Ladom</a>
+            </header>
+        </>
+    )
+}
+
+
+/*
+    // If i only want to insert 1 element, then i dont need a parent element like the ones i listed above (fragment, div, span, section), example:
+
+    export function App() {
+        return (
+            <p>Hello</p> 
+        );
+    }
+*/
