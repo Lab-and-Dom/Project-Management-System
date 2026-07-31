@@ -1,5 +1,7 @@
 // this is the for the INDEX page
 
+import { Link } from 'react-router-dom';
+
 export default function TestRootInsertion() { // name isnt important, but you do need a function, you can use this one to test
     return (
         // this is a FRAGMENT "<> </>"(like div, span, section), its a parent element, and is required to surround any another html. 
@@ -17,10 +19,12 @@ export function Index() {
         <>
             <header className='header'>
                 <a className='header-company-logo'>Ladom</a>
+                <Link to="/home">Home</Link>
             </header>
         </>
     )
 }
+
 
 
 /*

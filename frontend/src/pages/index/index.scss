@@ -3,7 +3,8 @@
 :root {
   --background: rgb(22, 22, 22);
 
-  --header-main-background: #651dff;
+  --header-main-background: transparent;
+  --header-text-color: #651dff;
 
   --font-main: #651dff;
 }
@@ -41,12 +42,13 @@ body {
 .header {
   overflow: hidden;
   background-color: var(--header-main-background);
-  padding: 20px 20px;
+  padding: 20px 0px;
+  text-align: center;
 
   .header-company-logo {
-    color: white;
+    color: var(--header-text-color);
     font-size: 35px;
-    font-weight: 100;
+    font-weight: 700;
     font-style: italic;
   }
 }
