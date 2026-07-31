@@ -18,8 +18,17 @@ export function Index() {
     return (
         <>
             <header className='header'>
-                <a className='header-company-logo'>Ladom</a>
-                <Link to="/home">Home</Link>
+
+                <Link to='/' className='header-company-logo-container'>
+                    <a className='header-company-logo'>Ladom</a>
+                </Link>
+
+                <div>
+                    <Link to='/home' className='header-button'>Home</Link>
+                    <Link to='#'     className='header-button'>#</Link>
+                    <Link to='#'     className='header-button'>#</Link>
+                </div>
+
             </header>
         </>
     )
@@ -35,4 +44,5 @@ export function Index() {
             <p>Hello</p> 
         );
     }
+
 */

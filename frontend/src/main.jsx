@@ -4,11 +4,13 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
+// This is where you use the imports of functions to load other pages
 import TestRootInsertion, { Index } from './pages/index/index.jsx'; // the TestRootInsertion is a default export and the Index is a regular export. The brackets help you verify what they are.
 import HomeTestRootInsertion from './pages/home/home.jsx';
 
 import "./pages/index/index.scss"; // ONLY FOR GLOBAL CSS
 
+// The index-root always stays the same since its only running on 1 html file the WHOLE time, never changes
 ReactDOM.createRoot(document.getElementById("index-root")).render(
     <BrowserRouter>
         <Routes>
