@@ -5,8 +5,11 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 // This is where you use the imports of functions to load other pages
+// This file sets up the app's routing.
+// Each Route maps a URL path to a page component.
 import TestRootInsertion, { Index } from './pages/index/index.jsx'; // the TestRootInsertion is a default export and the Index is a regular export. The brackets help you verify what they are.
 import HomeTestRootInsertion from './pages/home/home.jsx';
+import LoginPage from './pages/login/login.jsx';
 
 import "./pages/index/index.scss"; // ONLY FOR GLOBAL CSS
 
@@ -16,6 +19,7 @@ ReactDOM.createRoot(document.getElementById("index-root")).render(
         <Routes>
             <Route path='/' element={<Index />} /> 
             <Route path='/home' element={<HomeTestRootInsertion />} />
+            <Route path='/login' element={<LoginPage />} />
         </Routes>
     </BrowserRouter>
 ); 

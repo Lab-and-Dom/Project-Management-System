@@ -1,0 +1,12 @@
+// This styles the login page layout and form controls.
+
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #161616, #2a154f);
+  color: #f3f3f3;
+}
