@@ -21,13 +21,58 @@ export default function RenderIndex() {
                 </Link>
 
                 <div>
-                    <Link to='/home'  className='header-button'>Home</Link>
-                    <Link to='/login' className='header-button'>Login</Link>
-                    <Link to='/about' className='header-button'>About</Link>
+                    <Link to='/home'  className='header-button'>
+                        Home
+                    </Link>
+
+                    <Link to='/login' className='header-button'>
+                        Login
+                    </Link>
+
+                    <Link to='/about' className='header-button'>
+                        About
+                    </Link>
                 </div>
 
                 <div className='floating-banner-container'>
-                    <div className='floating-banner'></div>
+                    <div className='floating-banner-border'></div>
+
+                    <div className='floating-banner'>
+                        <video className='floating-banner-video'
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                        >
+                            <source 
+                                src='/assets/videos/floating-banner-video.mp4'
+                                type='video/mp4'
+                            />
+                            
+                        </video>
+
+                        <div className='floating-banner-content'>
+                            <div className='header-container'>
+                                <h1 className='floating-banner-header'>
+                                    Working made: easy.
+                                </h1>
+                            </div>
+
+                            <div className='button-container'>
+                                <div className='banner-button-border'>
+                                    <button className='floating-banner-button banner-button-one'>
+                                        Click 1
+                                    </button>
+                                </div>
+
+                                <div className='banner-button-border'>
+                                    <button className='floating-banner-button banner-button-two'>
+                                        Click 2
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </header>
         </>

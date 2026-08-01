@@ -1,24 +1,153 @@
 :root {
-  --floating-banner: rgb(30, 30, 30);
-  --floating-banner-border: #651dff;
+  /* Banner colours */
+  --floating-banner-inner: rgb(30, 30, 30);
+  --floating-banner-glow-light: rgba(101, 29, 255, .8);
+  --floating-banner-glow-middle: rgba(101, 29, 255, .5);
+  --floating-banner-glow-dark: rgba(101, 29, 255, .25);
+
+  /* Gradient colours */
+  --floating-banner-border-main: #651dff;
+  --floating-banner-border-secondary: #b691ff;
+  --floating-banner-border-third: #9d1dff;
 }
 
 .floating-banner-container {
-  min-height: 500px;
-  padding: 10px;
+  position: relative;
 
   display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 300px;
+  max-height: 500px;
+
+  padding: 59px;
+
+  .floating-banner-border {
+    position: absolute;
+
+    top: 15px;
+    right: 53px;
+    bottom: 15px;
+    left: 53px;
+
+    background: linear-gradient(0.43turn,
+        var(--floating-banner-border-main),
+        var(--floating-banner-border-secondary),
+        var(--floating-banner-border-third));
+
+    border-radius: 18px;
+
+    z-index: 1;
+
+    box-shadow:
+      0 0 10px var(--floating-banner-glow-light),
+      0 0 25px var(--floating-banner-glow-middle),
+      0 0 50px var(--floating-banner-glow-dark);
+  }
 
   .floating-banner {
-    flex: 1; // this is so the padding sets the limit of where the banner itself can stretch, doesnt go past that limit
-    background: var(--floating-banner);
+    position: relative;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    flex: 1;
 
-    border-radius: 5px;
-    border: 5px solid var(--floating-banner-border);
+    min-height: 300px;
+    height: 460px;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    z-index: 2;
+
+    .floating-banner-video {
+      position: absolute;
+      inset: 0;
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+    }
+
+    .floating-banner-content {
+      position: relative;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      width: 100%;
+      height: 100%;
+
+      padding: 0 60px;
+
+      z-index: 2;
+
+      .header-container {
+        display: flex;
+        align-items: center;
+
+        .floating-banner-header {
+          margin: 0;
+        }
+      }
+
+      .button-container {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        .banner-button-border {
+
+          padding: 2px; // Border thickness
+
+          border-radius: 6px 50px;
+
+          background: linear-gradient(0.43turn,
+              var(--floating-banner-border-main) 0%,
+              #7b4dff 18%,
+              var(--floating-banner-border-secondary) 50%,
+              #b05cff 78%,
+              var(--floating-banner-border-third) 100%);
+
+          box-shadow: 0;
+
+          transition: box-shadow 0.5s;
+
+          .floating-banner-button {
+
+            display: block;
+
+            padding: 10px 24px;
+            width: 130px;
+
+            border: none;
+            outline: none;
+
+            color: white;
+            background: rgb(0, 0, 0);
+            font-size: 17px;
+            font-weight: 400;
+            font-style: normal;
+
+            border-radius: inherit;
+
+            cursor: pointer;
+          }
+
+
+        }
+
+        .banner-button-border:has(.floating-banner-button:hover) {
+          box-shadow:
+            0 0 5px var(--floating-banner-glow-light),
+            0 0 15px var(--floating-banner-glow-middle),
+            0 0 25px var(--floating-banner-glow-dark);
+
+          transition: box-shadow .1s;
+        }
+      }
+    }
   }
 }
-

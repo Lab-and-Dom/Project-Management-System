@@ -11,7 +11,16 @@
 
 }
 
-@font-face { // REGULAR
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@font-face {
+  // REGULAR
   font-family: 'Ranade';
   src: url('/assets/fonts/Ranade-Regular.woff2') format('woff2');
   font-weight: 400;
@@ -19,7 +28,8 @@
   font-display: swap;
 }
 
-@font-face { // BOLD ITALIC
+@font-face {
+  // BOLD ITALIC
   font-family: 'Ranade';
   src: url('/assets/fonts/Ranade-BoldItalic.woff2') format('woff2');
   font-weight: 700;
@@ -27,7 +37,8 @@
   font-display: swap;
 }
 
-@font-face { // THIN ITALIC
+@font-face {
+  // THIN ITALIC
   font-family: 'Ranade';
   src: url('/assets/fonts/Ranade-ThinItalic.woff2') format('woff2');
   font-weight: 100;
@@ -39,7 +50,7 @@ body {
   margin: 0px; // required so no extra spaces anywhere
   font-family: 'Ranade', sans-serif;
   background-color: var(--background);
-  color: white;
+  color: rgb(0, 0, 0);
 }
 
 .header {
@@ -78,6 +89,6 @@ body {
       background-color: var(--text-main);
     }
   }
-  
+
 
 }
