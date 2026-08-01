@@ -10,11 +10,11 @@ export default function RenderLoginPage() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
-    const handleSubmit = (e) => {
-        e.preventDefault(); // stops the page from refreshing
+    const handleSubmit = (credentials) => {
+        credentials.preventDefault(); // stops the page from refreshing
     };
 
-    //another const later to connect to backend
+    // another const later to connect to backend
     
     // container for the whole login page
     // onsubmit better than onclick, also works with enter
@@ -23,15 +23,16 @@ export default function RenderLoginPage() {
         <div className='login-page'>
             <form className='login-card' onSubmit={handleSubmit}>
                 <h1>Login</h1>
-                <p>Enter your bs.</p>
+                <p>Enter your credentials.</p>
 
                 <label htmlFor='email'>Email</label>
                 <input
                     id='email'
                     type='email'
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(credentials) => setEmail(credentials.target.value)}
                     placeholder='you@example.com' //Shows example text while the input is empty.
+                    required 
                 />
 
                 <label htmlFor='password'>Password</label>
@@ -39,15 +40,16 @@ export default function RenderLoginPage() {
                     id='password'
                     type='password' //hides the password,doesnt encrypt it so still need backend for saftez
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(credentials) => setPassword(credentials.target.value)}
                     placeholder='••••••••'
+                    required
                 />
 
                 <button type='submit'>Sign in</button>
 
                 <p className='login-link-row'>
                     <span>Need an account?</span>
-                    <Link to='/register'>Create account</Link>
+                    <Link to='/register' className='signup-button'>Create account</Link>
                 </p>
             </form>
         </div>
