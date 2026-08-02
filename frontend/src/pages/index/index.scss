@@ -4,7 +4,6 @@
   --floating-banner-glow-light: rgba(101, 29, 255, .8);
   --floating-banner-glow-middle: rgba(101, 29, 255, .5);
   --floating-banner-glow-dark: rgba(101, 29, 255, .25);
-
   /* Gradient colours */
   --floating-banner-border-main: #651dff;
   --floating-banner-border-secondary: #b691ff;
@@ -13,75 +12,58 @@
 
 .floating-banner-container {
   position: relative;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
-  min-height: 300px;
-  max-height: 500px;
-
+  height: 500px;
   padding: 59px;
+  margin: 30px 0;
+  animation: floating-banner-intro 1s cubic-bezier(.22, 1, .36, 1) forwards;
 
   .floating-banner-border {
     position: absolute;
-
     top: 15px;
     right: 53px;
     bottom: 15px;
     left: 53px;
-
-    background: linear-gradient(0.43turn,
-        var(--floating-banner-border-main),
-        var(--floating-banner-border-secondary),
-        var(--floating-banner-border-third));
-
+    background: linear-gradient(0.43turn, var(--floating-banner-border-main), var(--floating-banner-border-secondary), var(--floating-banner-border-third));
     border-radius: 18px;
-
     z-index: 1;
-
-    box-shadow:
-      0 0 10px var(--floating-banner-glow-light),
-      0 0 25px var(--floating-banner-glow-middle),
-      0 0 50px var(--floating-banner-glow-dark);
+    box-shadow: 0 0 10px var(--floating-banner-glow-light), 0 0 25px var(--floating-banner-glow-middle), 0 0 30px var(--floating-banner-glow-dark);
   }
 
   .floating-banner {
     position: relative;
-
     flex: 1;
-
     min-height: 300px;
     height: 460px;
-
     border-radius: 15px;
-
     overflow: hidden;
-
     z-index: 2;
 
     .floating-banner-video {
       position: absolute;
       inset: 0;
-
       width: 100%;
       height: 100%;
-
       object-fit: cover;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity .35s ease;
+
+      &.loaded {
+        opacity: 1;
+      }
     }
 
     .floating-banner-content {
       position: relative;
-
       display: flex;
       justify-content: space-between;
       align-items: center;
-
       width: 100%;
       height: 100%;
-
       padding: 0 60px;
-
       z-index: 2;
 
       .header-container {
@@ -100,9 +82,9 @@
 
         .banner-button-border {
 
-          padding: 2px; // Border thickness
+          padding: 2px;
 
-          border-radius: 6px 50px;
+          border-radius: 10px 35px;
 
           background: linear-gradient(0.43turn,
               var(--floating-banner-border-main) 0%,
@@ -113,41 +95,91 @@
 
           box-shadow: 0;
 
-          transition: box-shadow 0.5s;
+          transition: box-shadow .5s;
 
           .floating-banner-button {
 
-            display: block;
+            display: flex;
+            justify-content: center;
+            align-items: center;
 
-            padding: 10px 24px;
             width: 130px;
+            height: 42px;
 
             border: none;
             outline: none;
 
-            color: white;
-            background: rgb(0, 0, 0);
-            font-size: 17px;
-            font-weight: 400;
-            font-style: normal;
-
             border-radius: inherit;
 
+            background:
+              radial-gradient(circle at top,
+                rgba(255, 255, 255, .035),
+                transparent 65%),
+              rgb(8, 8, 8);
+
+            color: rgba(255, 255, 255, .94);
+
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: .9px;
+            text-transform: uppercase;
+
             cursor: pointer;
+
+            transition:
+              background .18s,
+              color .18s;
           }
-
-
         }
 
         .banner-button-border:has(.floating-banner-button:hover) {
-          box-shadow:
-            0 0 5px var(--floating-banner-glow-light),
-            0 0 15px var(--floating-banner-glow-middle),
-            0 0 25px var(--floating-banner-glow-dark);
-
+          box-shadow: 0 0 15px var(--floating-banner-glow-light), 0 0 25px var(--floating-banner-glow-middle), 0 0 30px var(--floating-banner-glow-dark);
           transition: box-shadow .1s;
+        }
+
+        .banner-button-border:has(.floating-banner-button:hover) .floating-banner-button {
+
+          background:
+            radial-gradient(circle at top,
+              rgba(255, 255, 255, .06),
+              transparent 65%),
+            rgb(15, 15, 15);
+
+          color: white;
+        }
+
+        .banner-button-border:has(.floating-banner-button:active) {
+          transform: translateY(1px);
         }
       }
     }
+
+    .floating-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .4);
+      pointer-events: none;
+      z-index: 1;
+    }
+  }
+}
+
+// animations for the BANNER to float up on page load
+
+@keyframes floating-banner-intro {
+
+  0% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 0; // so it doesnt fade too quick, give it that taste
+  }
+
+  100% {
+    transform: translateY(0vh);
+    opacity: 1;
   }
 }

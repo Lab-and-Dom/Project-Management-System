@@ -1,5 +1,4 @@
 // this is for GLOBAL CSS, meaning each page receives the same colouring, similar layout and so on
-
 :root {
   --background: rgb(0, 0, 0);
 
@@ -9,6 +8,16 @@
 
   --text-main: #651dff;
 
+  /* Banner colours */
+  --floating-banner-inner: rgb(30, 30, 30);
+  --floating-banner-glow-light: rgba(101, 29, 255, .8);
+  --floating-banner-glow-middle: rgba(101, 29, 255, .5);
+  --floating-banner-glow-dark: rgba(101, 29, 255, .25);
+
+  /* Gradient colours */
+  --floating-banner-border-main: #651dff;
+  --floating-banner-border-secondary: #b691ff;
+  --floating-banner-border-third: #9d1dff;
 }
 
 *,
@@ -55,9 +64,13 @@ body {
 
 .header {
   overflow: hidden;
+
   background-color: var(--header-main-background);
-  padding: 20px 0px;
+
+  padding: 20px 0;
+
   text-align: center;
+
   text-decoration: none;
 
   .header-company-logo {
@@ -65,30 +78,74 @@ body {
     display: inline-block;
 
     color: var(--header-text-color);
+
     font-size: 35px;
     font-weight: 700;
     font-style: italic;
+
     text-decoration: none;
 
     margin-bottom: 15px;
   }
 
   div {
+
     .header-button {
+
       display: inline-block;
 
+      position: relative;
+
       color: var(--header-button-color);
+
       text-decoration: none;
-      padding: 0px 15px;
+
+      padding: 0 15px;
       margin-bottom: 15px;
+
+      transition:
+        color .2s,
+        text-shadow .2s;
+
+      &::after {
+        // & is for the same eleement, meaning if in header-button, then header-button::after
+        content: "";
+
+        position: absolute;
+
+        left: 50%;
+        bottom: -6px;
+
+        width: 0;
+        height: 2px;
+
+        transform: translateX(-50%);
+
+        border-radius: 50px;
+
+        background: linear-gradient(0.43turn,
+            var(--floating-banner-border-main) 0%,
+            #7b4dff 18%,
+            var(--floating-banner-border-secondary) 50%,
+            #b05cff 78%,
+            var(--floating-banner-border-third) 100%);
+
+        transition: width .2s;
+      }
     }
 
-    .home-header-button,
-    .login-header-button,
-    .about-header-button {
-      background-color: var(--text-main);
+    .header-button:hover {
+
+      color: white;
+
+      text-shadow:
+        0 0 5px var(--floating-banner-glow-light),
+        0 0 15px var(--floating-banner-glow-middle),
+        0 0 25px var(--floating-banner-glow-dark);
+    }
+
+    .header-button:hover::after {
+      width: 100%;
     }
   }
-
-
 }

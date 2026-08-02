@@ -1,6 +1,7 @@
 // this is the for the INDEX page
 
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 
 import './index.scss'
 
@@ -13,6 +14,9 @@ export function TestRootInsertion() { // name isnt important, but you do need a 
 }
 
 export default function RenderIndex() {
+
+    const [videoLoaded, setVideoLoaded] = useState(false);
+
     return (
         <>
             <header className='header'>
@@ -38,14 +42,15 @@ export default function RenderIndex() {
                     <div className='floating-banner-border'></div>
 
                     <div className='floating-banner'>
-                        <video className='floating-banner-video'
+                        <video className={`floating-banner-video ${videoLoaded ? 'loaded' : ''}`}
                             autoPlay
                             muted
                             loop
                             playsInline
+                            onLoadedData={() => setVideoLoaded(true)}
                         >
                             <source 
-                                src='/assets/videos/floating-banner-video.mp4'
+                                src='/assets/videos/floating-banner-video-2.mp4'
                                 type='video/mp4'
                             />
                             
