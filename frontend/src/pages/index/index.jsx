@@ -68,13 +68,13 @@ export default function RenderIndex() {
                         <div className='button-container'>
                             <div className='banner-button-border'>
                                 <button className='floating-banner-button banner-button-one'>
-                                    Click 1
+                                    Pricing
                                 </button>
                             </div>
 
                             <div className='banner-button-border'>
                                 <button className='floating-banner-button banner-button-two'>
-                                    Click 2
+                                    About
                                 </button>
                             </div>
                         </div>

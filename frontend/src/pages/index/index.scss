@@ -82,9 +82,7 @@
         gap: 20px;
 
         .banner-button-border {
-
           padding: 2px;
-
           border-radius: 10px 35px;
 
           background: linear-gradient(0.43turn,
@@ -95,11 +93,9 @@
               var(--floating-banner-border-third) 100%);
 
           box-shadow: 0;
-
           transition: box-shadow .5s;
 
           .floating-banner-button {
-
             display: flex;
             justify-content: center;
             align-items: center;
@@ -109,21 +105,17 @@
 
             border: none;
             outline: none;
-
             border-radius: inherit;
 
-            background:
-              radial-gradient(circle at top,
-                rgba(255, 255, 255, .035),
-                transparent 65%),
-              rgb(8, 8, 8);
+            // clean minimal fill instead of flat rgb(8,8,8) block
+            background: rgba(10, 10, 12, .92);
 
-            color: rgba(255, 255, 255, .94);
+            color: rgba(255, 255, 255, .85);
 
             font-size: 14px;
-            font-weight: 600;
-            letter-spacing: .9px;
-            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: .3px;
+            // text-transform: uppercase; ← removed
 
             cursor: pointer;
 
@@ -139,13 +131,7 @@
         }
 
         .banner-button-border:has(.floating-banner-button:hover) .floating-banner-button {
-
-          background:
-            radial-gradient(circle at top,
-              rgba(255, 255, 255, .06),
-              transparent 65%),
-            rgb(15, 15, 15);
-
+          background: rgba(18, 18, 22, .85);
           color: white;
         }
 
