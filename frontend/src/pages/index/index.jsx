@@ -9,7 +9,7 @@ export function TestRootInsertion() { // name isnt important, but you do need a 
     return (
         // this is a FRAGMENT "<> </>" (like div, span, section), its a parent element, and is required to surround any another html. 
         // Fragment is used when you dont want extra DOM (document object model) markup (DOM is used for document.getElementById and other objects)
-        <h1>LOADED SUCCESSFULLY</h1> 
+        <h1>LOADED SUCCESSFULLY</h1>
     );
 }
 
@@ -25,7 +25,7 @@ export default function RenderIndex() {
                 </Link>
 
                 <div>
-                    <Link to='/home'  className='header-button'>
+                    <Link to='/home' className='header-button'>
                         Home
                     </Link>
 
@@ -37,49 +37,50 @@ export default function RenderIndex() {
                         About
                     </Link>
                 </div>
+            </header>
 
-                <div className='floating-banner-container'>
-                    <div className='floating-banner-border'></div>
+            <div className={`floating-banner-container ${videoLoaded ? 'show' : ''}`}>
+                <div className='floating-banner-border'></div>
 
-                    <div className='floating-banner'>
-                        <video className={`floating-banner-video ${videoLoaded ? 'loaded' : ''}`}
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            onLoadedData={() => setVideoLoaded(true)}
-                        >
-                            <source 
-                                src='/assets/videos/floating-banner-video-2.mp4'
-                                type='video/mp4'
-                            />
-                            
-                        </video>
+                <div className='floating-banner'>
+                    <video className={`floating-banner-video ${videoLoaded ? 'loaded' : ''}`}
+                        preload="auto"
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        onLoadedData={() => setVideoLoaded(true)}
+                    >
+                        <source
+                            src='/assets/videos/floating-banner-video-2.mp4'
+                            type='video/mp4'
+                        />
 
-                        <div className='floating-banner-content'>
-                            <div className='header-container'>
-                                <h1 className='floating-banner-header'>
-                                    Working made: easy.
-                                </h1>
+                    </video>
+
+                    <div className='floating-banner-content'>
+                        <div className='header-container'>
+                            <h1 className='floating-banner-header'>
+                                Working made: easy.
+                            </h1>
+                        </div>
+
+                        <div className='button-container'>
+                            <div className='banner-button-border'>
+                                <button className='floating-banner-button banner-button-one'>
+                                    Click 1
+                                </button>
                             </div>
 
-                            <div className='button-container'>
-                                <div className='banner-button-border'>
-                                    <button className='floating-banner-button banner-button-one'>
-                                        Click 1
-                                    </button>
-                                </div>
-
-                                <div className='banner-button-border'>
-                                    <button className='floating-banner-button banner-button-two'>
-                                        Click 2
-                                    </button>
-                                </div>
+                            <div className='banner-button-border'>
+                                <button className='floating-banner-button banner-button-two'>
+                                    Click 2
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
-            </header>
+            </div>
         </>
     )
 }

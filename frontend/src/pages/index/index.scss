@@ -18,7 +18,8 @@
   height: 500px;
   padding: 59px;
   margin: 30px 0;
-  animation: floating-banner-intro 1s cubic-bezier(.22, 1, .36, 1) forwards;
+
+  visibility: hidden;
 
   .floating-banner-border {
     position: absolute;
@@ -165,12 +166,17 @@
   }
 }
 
+.floating-banner-container.show {
+  visibility: visible;
+  animation: floating-banner-intro 1s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
 // animations for the BANNER to float up on page load
 
 @keyframes floating-banner-intro {
 
   0% {
-    transform: translateY(100vh);
+    transform: translateY(350px);
     opacity: 0;
   }
 
@@ -179,7 +185,7 @@
   }
 
   100% {
-    transform: translateY(0vh);
+    transform: translateY(0px);
     opacity: 1;
   }
 }
