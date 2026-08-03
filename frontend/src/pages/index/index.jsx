@@ -81,6 +81,114 @@ export default function RenderIndex() {
                     </div>
                 </div>
             </div>
+
+            <div className='showcase-container OBVIOUSLY-NOT-DONE'>
+                <div className='showcase-item showcase-item-1'>
+                    <p>1</p>
+                </div>
+
+                <div className='showcase-item showcase-item-2'>
+                    <p>2</p>
+                </div>
+
+                <div className='showcase-item showcase-item-3'>
+                    <p>3</p>
+                </div>
+
+                <div className='showcase-item showcase-item-4'>
+                    <p>4</p>
+                </div>
+
+                <div className='showcase-item showcase-item-5'>
+                    <p>5</p>
+                </div>
+            </div>
+
+            <div className='pricing-container OBVIOUSLY-NOT-DONE'>
+                <div className='pricing-option pricing-option-1'>
+                    <h2 className='pricing-option-title'>Pricing option 1</h2>
+                    <p className='pricing-option-price'>Free</p>
+                    <div className='pricing-option-body'>
+                        <div className='pricing-pros'>
+                            <h3 className='pricing-pros-title'>Pros:</h3>
+                            <ol className='pricing-pros-list'>
+                                <li className='pricing-pros-item'>1</li>
+                                <li className='pricing-pros-item'>2</li>
+                                <li className='pricing-pros-item'>3</li>
+                                <li className='pricing-pros-item'>4</li>
+                                <li className='pricing-pros-item'>5</li>
+                            </ol>
+                        </div>
+
+                        <div className='pricing-cons'>
+                            <h3 className='pricing-cons-title'>Cons:</h3>
+                            <ol className='pricing-cons-list'>
+                                <li className='pricing-cons-item'>1</li>
+                                <li className='pricing-cons-item'>2</li>
+                                <li className='pricing-cons-item'>3</li>
+                                <li className='pricing-cons-item'>4</li>
+                                <li className='pricing-cons-item'>5</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div className='pricing-option pricing-option-2'>
+                    <h2 className='pricing-option-title'>Pricing option 2</h2>
+                    <p className='pricing-option-price'>Free</p>
+                    <div className='pricing-option-body'>
+                        <div className='pricing-pros'>
+                            <h3 className='pricing-pros-title'>Pros:</h3>
+                            <ol className='pricing-pros-list'>
+                                <li className='pricing-pros-item'>1</li>
+                                <li className='pricing-pros-item'>2</li>
+                                <li className='pricing-pros-item'>3</li>
+                                <li className='pricing-pros-item'>4</li>
+                                <li className='pricing-pros-item'>5</li>
+                            </ol>
+                        </div>
+
+                        <div className='pricing-cons'>
+                            <h3 className='pricing-cons-title'>Cons:</h3>
+                            <ol className='pricing-cons-list'>
+                                <li className='pricing-cons-item'>1</li>
+                                <li className='pricing-cons-item'>2</li>
+                                <li className='pricing-cons-item'>3</li>
+                                <li className='pricing-cons-item'>4</li>
+                                <li className='pricing-cons-item'>5</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div className='pricing-option pricing-option-3'>
+                    <h2 className='pricing-option-title'>Pricing option 3</h2>
+                    <p className='pricing-option-price'>Free</p>
+                    <div className='pricing-option-body'>
+                        <div className='pricing-pros'>
+                            <h3 className='pricing-pros-title'>Pros:</h3>
+                            <ol className='pricing-pros-list'>
+                                <li className='pricing-pros-item'>1</li>
+                                <li className='pricing-pros-item'>2</li>
+                                <li className='pricing-pros-item'>3</li>
+                                <li className='pricing-pros-item'>4</li>
+                                <li className='pricing-pros-item'>5</li>
+                            </ol>
+                        </div>
+
+                        <div className='pricing-cons'>
+                            <h3 className='pricing-cons-title'>Cons:</h3>
+                            <ol className='pricing-cons-list'>
+                                <li className='pricing-cons-item'>1</li>
+                                <li className='pricing-cons-item'>2</li>
+                                <li className='pricing-cons-item'>3</li>
+                                <li className='pricing-cons-item'>4</li>
+                                <li className='pricing-cons-item'>5</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </>
     )
 }

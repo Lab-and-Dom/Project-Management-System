@@ -1,3 +1,5 @@
+$bp-tablet: 768px; // duplicated here since this file compiles separately from main.scss
+
 :root {
   /* Banner colours */
   --floating-banner-inner: rgb(30, 30, 30);
@@ -15,18 +17,23 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 500px;
-  padding: 59px;
+
+  height: clamp(320px, 45vw, 500px);
+  padding: clamp(16px, 5vw, 59px);
   margin: 30px 0;
 
   visibility: hidden;
 
   .floating-banner-border {
     position: absolute;
-    top: 15px;
-    right: 53px;
-    bottom: 15px;
-    left: 53px;
+    // all four sides now derive from the SAME padding clamp(), minus a
+    // constant 6px "reveal" — matches how the original fixed-height overflow
+    // trick lined things up, but now it scales instead of being hardcoded
+    top: calc(clamp(16px, 5vw, 59px) - 6px);
+    bottom: calc(clamp(16px, 5vw, 59px) - 6px);
+    right: calc(clamp(16px, 5vw, 59px) - 6px);
+    left: calc(clamp(16px, 5vw, 59px) - 6px);
+
     background: linear-gradient(0.43turn, var(--floating-banner-border-main), var(--floating-banner-border-secondary), var(--floating-banner-border-third));
     border-radius: 18px;
     z-index: 1;
@@ -37,7 +44,7 @@
     position: relative;
     flex: 1;
     min-height: 300px;
-    height: 460px;
+    height: 100%;
     border-radius: 15px;
     overflow: hidden;
     z-index: 2;
@@ -64,22 +71,29 @@
       align-items: center;
       width: 100%;
       height: 100%;
-      padding: 0 60px;
+      padding: 0 clamp(16px, 5vw, 60px);
       z-index: 2;
+      flex-wrap: nowrap; // stays a row at every size — content shrinks instead of wrapping
+      gap: clamp(8px, 2vw, 20px);
 
       .header-container {
         display: flex;
         align-items: center;
+        min-width: 0; // removes the invisible "can't shrink past content size" floor
 
         .floating-banner-header {
           margin: 0;
+          font-size: clamp(14px, 4vw, 40px);
+          white-space: nowrap;
         }
       }
 
       .button-container {
         display: flex;
         align-items: center;
-        gap: 20px;
+        gap: clamp(6px, 2vw, 20px);
+        flex-wrap: nowrap;
+        flex-shrink: 0; // buttons hold shape, header text shrinks first
 
         .banner-button-border {
           padding: 2px;
@@ -100,22 +114,22 @@
             justify-content: center;
             align-items: center;
 
-            width: 130px;
+            width: clamp(64px, 10vw, 130px);
             height: 42px;
 
             border: none;
             outline: none;
             border-radius: inherit;
 
-            // clean minimal fill instead of flat rgb(8,8,8) block
             background: rgba(10, 10, 12, .92);
 
+            font-family: inherit;
             color: rgba(255, 255, 255, .85);
 
-            font-size: 14px;
+            font-size: clamp(10px, 1.5vw, 14px);
             font-weight: 500;
             letter-spacing: .3px;
-            // text-transform: uppercase; ← removed
+            padding: 0 8px;
 
             cursor: pointer;
 
@@ -157,17 +171,160 @@
   animation: floating-banner-intro 1s cubic-bezier(.22, 1, .36, 1) forwards;
 }
 
+.showcase-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 600px;
+  margin: 30px 0;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0);
+
+  .showcase-item {
+    width: clamp(200px, 25vw, 350px);
+    height: clamp(200px, 25vw, 350px);
+
+    margin: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: var(--main-color);
+
+    border: none;
+    border-radius: 15px;
+
+    // same stacked-offset structure, just brighter/more saturated purple for a neon look
+    box-shadow:
+      rgba(157, 29, 255, 0.6) -5px 5px,
+      rgba(157, 29, 255, 0.45) -10px 10px,
+      rgba(157, 29, 255, 0.3) -15px 15px,
+      rgba(157, 29, 255, 0.2) -20px 20px,
+      rgba(157, 29, 255, 0.1) -25px 25px;
+
+    transition:
+      transform 0.2s,
+      margin 0.2s,
+      box-shadow 0.2s;
+  }
+
+  .showcase-item:hover {
+    transform: translateY(-25px);
+    margin: 20px 75px;
+
+    box-shadow:
+      rgba(182, 145, 255, 0.9) 0px 7px,
+      rgba(182, 145, 255, 0.5) 0px 12px,
+      rgba(182, 145, 255, 0.35) 0px 17px,
+      rgba(182, 145, 255, 0.2) 0px 22px,
+      rgba(182, 145, 255, 0.1) 0px 27px;
+
+    transition:
+      transform 0.3s,
+      margin 0.3s,
+      box-shadow 0.3s;
+  }
+}
+
+.pricing-container {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(6px, 2vw, 20px); // shrinks the gap between cards on narrow screens too
+
+  overflow-x: hidden; // no more horizontal scroll — cards must fit
+  padding: 40px clamp(8px, 3vw, 20px);
+  min-height: 500px;
+
+  background-color: rgba(255, 255, 255, 0);
+
+  .pricing-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    flex: 1 1 0; // flex: 1 1 0 = all 3 cards grow/shrink EQUALLY to divide up whatever width exists
+    min-width: 0; // min-width: 0 removes the "can't shrink past content" floor flex items have by default
+    max-width: 380px; // caps how wide they get on large desktop screens
+
+    height: clamp(420px, 90vw, 700px);
+
+    background-color: var(--main-color);
+    text-align: center;
+
+    padding: clamp(16px, 4vw, 40px) clamp(8px, 3vw, 60px); // tighter floor than before
+    border: none;
+    border-radius: 15px;
+
+    transition:
+      transform 0.1s,
+      margin 0.2s;
+
+    .pricing-option-title {
+      margin: 0;
+      font-size: clamp(14px, 2.5vw, 28px); // lower floor so it doesn't force overflow at 3-across
+    }
+
+    .pricing-option-price {
+      margin: 10px 0 0;
+      font-size: clamp(10px, 1.5vw, 16px);
+    }
+
+    .pricing-option-body {
+      display: flex;
+      justify-content: center;
+      gap: clamp(8px, 4vw, 80px);
+      flex-wrap: nowrap; // keep pros/cons side-by-side even here, not stacked
+
+      margin-top: clamp(16px, 6vw, 80px);
+      text-align: center;
+
+      .pricing-pros,
+      .pricing-cons {
+        flex: 0 1 auto;
+        min-width: 0;
+      }
+
+      .pricing-pros-title,
+      .pricing-cons-title {
+        margin: 0 0 10px;
+        font-size: clamp(11px, 1.8vw, 18px);
+      }
+
+      .pricing-pros-list,
+      .pricing-cons-list {
+        margin: 0;
+        padding: 0;
+        list-style-position: inside;
+        font-size: clamp(9px, 1.5vw, 14px);
+      }
+    }
+  }
+
+  .pricing-option:hover {
+    transform: translateY(-25px);
+    margin: 0 75px;
+
+    transition:
+      transform 0.3s,
+      margin 0.3s;
+  }
+}
+
 // animations for the BANNER to float up on page load
 
 @keyframes floating-banner-intro {
-
   0% {
     transform: translateY(350px);
     opacity: 0;
   }
 
   25% {
-    opacity: 0; // so it doesnt fade too quick, give it that taste
+    opacity: 0;
   }
 
   100% {
