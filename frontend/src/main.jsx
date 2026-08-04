@@ -9,8 +9,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 // Each Route maps a URL path to a page component.
 import RenderIndex, { TestRootInsertion } from './pages/index/index.jsx'; // the TestRootInsertion is a default export and the Index is a regular export. The brackets help you verify what they are.
 import RenderHome, { HomeTestRootInsertion } from './pages/home/home.jsx';
-import LoginPage from './pages/login/login.jsx';
-import renderAbout from './pages/about/about.jsx';
+import RenderLoginPage from './pages/login/login.jsx';
+import RenderAboutPage from './pages/about/about.jsx';
 
 import "./main.scss"; // ONLY FOR GLOBAL CSS
 
@@ -18,16 +18,28 @@ import "./main.scss"; // ONLY FOR GLOBAL CSS
 ReactDOM.createRoot(document.getElementById("index-root")).render(
     <BrowserRouter>
         <Routes>
-            <Route path='/'      element={<RenderIndex />} /> 
-            <Route path='/home'  element={<RenderHome />} />
-            <Route path='/login' element={<LoginPage />} />
+            <Route path='/' element={<RenderIndex />} />
+            <Route path='/home' element={<RenderHome />} />
+            <Route path='/login' element={<RenderLoginPage />} />
         </Routes>
     </BrowserRouter>
-); 
+);
 
 /*
 
 The route path ALWAYS stays the same, no matter what, so all pages that want to
 go back to index, have to be <Link to="/"></Link>
+
+*/
+
+
+/*
+    // If i only want to insert 1 element, then i dont need a parent element like the ones i listed above (fragment, div, span, section), example:
+
+    export function App() {
+        return (
+            <p>Hello</p> 
+        );
+    }
 
 */

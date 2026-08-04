@@ -307,7 +307,8 @@ $bp-tablet: 768px; // duplicated here since this file compiles separately from m
 
   .pricing-option:hover {
     transform: translateY(-25px);
-    margin: 0 75px;
+
+    margin: 0 20px;
 
     transition:
       transform 0.3s,

@@ -19,189 +19,186 @@ export default function RenderIndex() {
 
     return (
         <>
-            <header className='header'>
-                <Link to='/' className='header-company-logo'>
-                    Ladom
-                </Link>
-
-                <div>
-                    <Link to='/home' className='header-button'>
-                        Home
+            <div className='page-wrapper'>
+                <header className='header'>
+                    <Link to='/' className='header-company-logo'>
+                        Ladom
                     </Link>
 
-                    <Link to='/login' className='header-button'>
-                        Login
-                    </Link>
+                    <div>
+                        <Link to='/home' className='header-button'>
+                            Home
+                        </Link>
 
-                    <Link to='/about' className='header-button'>
-                        About
-                    </Link>
-                </div>
-            </header>
+                        <Link to='/login' className='header-button'>
+                            Login
+                        </Link>
 
-            <div className={`floating-banner-container ${videoLoaded ? 'show' : ''}`}>
-                <div className='floating-banner-border'></div>
+                        <Link to='/about' className='header-button'>
+                            About
+                        </Link>
+                    </div>
+                </header>
 
-                <div className='floating-banner'>
-                    <video className={`floating-banner-video ${videoLoaded ? 'loaded' : ''}`}
-                        preload="auto"
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        onLoadedData={() => setVideoLoaded(true)}
-                    >
-                        <source
-                            src='/assets/videos/floating-banner-video-2.mp4'
-                            type='video/mp4'
-                        />
+                <div className={`floating-banner-container ${videoLoaded ? 'show' : ''}`}>
+                    <div className='floating-banner-border'></div>
 
-                    </video>
+                    <div className='floating-banner'>
+                        <video className={`floating-banner-video ${videoLoaded ? 'loaded' : ''}`}
+                            preload="auto"
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            onLoadedData={() => setVideoLoaded(true)}
+                        >
+                            <source
+                                src='/assets/videos/floating-banner-video-2.mp4'
+                                type='video/mp4'
+                            />
 
-                    <div className='floating-banner-content'>
-                        <div className='header-container'>
-                            <h1 className='floating-banner-header'>
-                                Working made: easy.
-                            </h1>
-                        </div>
+                        </video>
 
-                        <div className='button-container'>
-                            <div className='banner-button-border'>
-                                <button className='floating-banner-button banner-button-one'>
-                                    Pricing
-                                </button>
+                        <div className='floating-banner-content'>
+                            <div className='header-container'>
+                                <h1 className='floating-banner-header'>
+                                    Working made: easy.
+                                </h1>
                             </div>
 
-                            <div className='banner-button-border'>
-                                <button className='floating-banner-button banner-button-two'>
-                                    About
-                                </button>
+                            <div className='button-container'>
+                                <div className='banner-button-border'>
+                                    <button className='floating-banner-button banner-button-one'>
+                                        Pricing
+                                    </button>
+                                </div>
+
+                                <div className='banner-button-border'>
+                                    <button className='floating-banner-button banner-button-two'>
+                                        About
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div className='showcase-container OBVIOUSLY-NOT-DONE'>
-                <div className='showcase-item showcase-item-1'>
-                    <p>1</p>
+                <div className='showcase-container OBVIOUSLY-NOT-DONE'>
+                    <div className='showcase-item showcase-item-1'>
+                        <p>1</p>
+                    </div>
+
+                    <div className='showcase-item showcase-item-2'>
+                        <p>2</p>
+                    </div>
+
+                    <div className='showcase-item showcase-item-3'>
+                        <p>3</p>
+                    </div>
+
+                    <div className='showcase-item showcase-item-4'>
+                        <p>4</p>
+                    </div>
+
+                    <div className='showcase-item showcase-item-5'>
+                        <p>5</p>
+                    </div>
                 </div>
 
-                <div className='showcase-item showcase-item-2'>
-                    <p>2</p>
-                </div>
+                <div className='pricing-container OBVIOUSLY-NOT-DONE'>
+                    <div className='pricing-option pricing-option-1'>
+                        <h2 className='pricing-option-title'>Pricing option 1</h2>
+                        <p className='pricing-option-price'>Free</p>
+                        <div className='pricing-option-body'>
+                            <div className='pricing-pros'>
+                                <h3 className='pricing-pros-title'>Pros:</h3>
+                                <ol className='pricing-pros-list'>
+                                    <li className='pricing-pros-item'>1</li>
+                                    <li className='pricing-pros-item'>2</li>
+                                    <li className='pricing-pros-item'>3</li>
+                                    <li className='pricing-pros-item'>4</li>
+                                    <li className='pricing-pros-item'>5</li>
+                                </ol>
+                            </div>
 
-                <div className='showcase-item showcase-item-3'>
-                    <p>3</p>
-                </div>
-
-                <div className='showcase-item showcase-item-4'>
-                    <p>4</p>
-                </div>
-
-                <div className='showcase-item showcase-item-5'>
-                    <p>5</p>
-                </div>
-            </div>
-
-            <div className='pricing-container OBVIOUSLY-NOT-DONE'>
-                <div className='pricing-option pricing-option-1'>
-                    <h2 className='pricing-option-title'>Pricing option 1</h2>
-                    <p className='pricing-option-price'>Free</p>
-                    <div className='pricing-option-body'>
-                        <div className='pricing-pros'>
-                            <h3 className='pricing-pros-title'>Pros:</h3>
-                            <ol className='pricing-pros-list'>
-                                <li className='pricing-pros-item'>1</li>
-                                <li className='pricing-pros-item'>2</li>
-                                <li className='pricing-pros-item'>3</li>
-                                <li className='pricing-pros-item'>4</li>
-                                <li className='pricing-pros-item'>5</li>
-                            </ol>
+                            <div className='pricing-cons'>
+                                <h3 className='pricing-cons-title'>Cons:</h3>
+                                <ol className='pricing-cons-list'>
+                                    <li className='pricing-cons-item'>1</li>
+                                    <li className='pricing-cons-item'>2</li>
+                                    <li className='pricing-cons-item'>3</li>
+                                    <li className='pricing-cons-item'>4</li>
+                                    <li className='pricing-cons-item'>5</li>
+                                </ol>
+                            </div>
                         </div>
+                    </div>
 
-                        <div className='pricing-cons'>
-                            <h3 className='pricing-cons-title'>Cons:</h3>
-                            <ol className='pricing-cons-list'>
-                                <li className='pricing-cons-item'>1</li>
-                                <li className='pricing-cons-item'>2</li>
-                                <li className='pricing-cons-item'>3</li>
-                                <li className='pricing-cons-item'>4</li>
-                                <li className='pricing-cons-item'>5</li>
-                            </ol>
+                    <div className='pricing-option pricing-option-2'>
+                        <h2 className='pricing-option-title'>Pricing option 2</h2>
+                        <p className='pricing-option-price'>Free</p>
+                        <div className='pricing-option-body'>
+                            <div className='pricing-pros'>
+                                <h3 className='pricing-pros-title'>Pros:</h3>
+                                <ol className='pricing-pros-list'>
+                                    <li className='pricing-pros-item'>1</li>
+                                    <li className='pricing-pros-item'>2</li>
+                                    <li className='pricing-pros-item'>3</li>
+                                    <li className='pricing-pros-item'>4</li>
+                                    <li className='pricing-pros-item'>5</li>
+                                </ol>
+                            </div>
+
+                            <div className='pricing-cons'>
+                                <h3 className='pricing-cons-title'>Cons:</h3>
+                                <ol className='pricing-cons-list'>
+                                    <li className='pricing-cons-item'>1</li>
+                                    <li className='pricing-cons-item'>2</li>
+                                    <li className='pricing-cons-item'>3</li>
+                                    <li className='pricing-cons-item'>4</li>
+                                    <li className='pricing-cons-item'>5</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className='pricing-option pricing-option-3'>
+                        <h2 className='pricing-option-title'>Pricing option 3</h2>
+                        <p className='pricing-option-price'>Free</p>
+                        <div className='pricing-option-body'>
+                            <div className='pricing-pros'>
+                                <h3 className='pricing-pros-title'>Pros:</h3>
+                                <ol className='pricing-pros-list'>
+                                    <li className='pricing-pros-item'>1</li>
+                                    <li className='pricing-pros-item'>2</li>
+                                    <li className='pricing-pros-item'>3</li>
+                                    <li className='pricing-pros-item'>4</li>
+                                    <li className='pricing-pros-item'>5</li>
+                                </ol>
+                            </div>
+
+                            <div className='pricing-cons'>
+                                <h3 className='pricing-cons-title'>Cons:</h3>
+                                <ol className='pricing-cons-list'>
+                                    <li className='pricing-cons-item'>1</li>
+                                    <li className='pricing-cons-item'>2</li>
+                                    <li className='pricing-cons-item'>3</li>
+                                    <li className='pricing-cons-item'>4</li>
+                                    <li className='pricing-cons-item'>5</li>
+                                </ol>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div className='pricing-option pricing-option-2'>
-                    <h2 className='pricing-option-title'>Pricing option 2</h2>
-                    <p className='pricing-option-price'>Free</p>
-                    <div className='pricing-option-body'>
-                        <div className='pricing-pros'>
-                            <h3 className='pricing-pros-title'>Pros:</h3>
-                            <ol className='pricing-pros-list'>
-                                <li className='pricing-pros-item'>1</li>
-                                <li className='pricing-pros-item'>2</li>
-                                <li className='pricing-pros-item'>3</li>
-                                <li className='pricing-pros-item'>4</li>
-                                <li className='pricing-pros-item'>5</li>
-                            </ol>
-                        </div>
+                <footer className='footer'>
+                    <Link to='/' className='footer-company-logo'>
+                        Ladom
+                    </Link>
 
-                        <div className='pricing-cons'>
-                            <h3 className='pricing-cons-title'>Cons:</h3>
-                            <ol className='pricing-cons-list'>
-                                <li className='pricing-cons-item'>1</li>
-                                <li className='pricing-cons-item'>2</li>
-                                <li className='pricing-cons-item'>3</li>
-                                <li className='pricing-cons-item'>4</li>
-                                <li className='pricing-cons-item'>5</li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
-
-                <div className='pricing-option pricing-option-3'>
-                    <h2 className='pricing-option-title'>Pricing option 3</h2>
-                    <p className='pricing-option-price'>Free</p>
-                    <div className='pricing-option-body'>
-                        <div className='pricing-pros'>
-                            <h3 className='pricing-pros-title'>Pros:</h3>
-                            <ol className='pricing-pros-list'>
-                                <li className='pricing-pros-item'>1</li>
-                                <li className='pricing-pros-item'>2</li>
-                                <li className='pricing-pros-item'>3</li>
-                                <li className='pricing-pros-item'>4</li>
-                                <li className='pricing-pros-item'>5</li>
-                            </ol>
-                        </div>
-
-                        <div className='pricing-cons'>
-                            <h3 className='pricing-cons-title'>Cons:</h3>
-                            <ol className='pricing-cons-list'>
-                                <li className='pricing-cons-item'>1</li>
-                                <li className='pricing-cons-item'>2</li>
-                                <li className='pricing-cons-item'>3</li>
-                                <li className='pricing-cons-item'>4</li>
-                                <li className='pricing-cons-item'>5</li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
+                    <p>Copyright 2027 Ladom</p>
+                </footer>
             </div>
         </>
     )
 }
-
-
-
-/*
-    // If i only want to insert 1 element, then i dont need a parent element like the ones i listed above (fragment, div, span, section), example:
-
-    export function App() {
-        return (
-            <p>Hello</p> 
-        );
-    }
-
-*/

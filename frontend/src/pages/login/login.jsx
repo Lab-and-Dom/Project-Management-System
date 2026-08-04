@@ -15,7 +15,7 @@ export default function RenderLoginPage() {
     };
 
     // another const later to connect to backend
-    
+
     // container for the whole login page
     // onsubmit better than onclick, also works with enter
     // need form for login, sign up and contact bs
@@ -32,7 +32,7 @@ export default function RenderLoginPage() {
                     value={email}
                     onChange={(credentials) => setEmail(credentials.target.value)}
                     placeholder='you@example.com' //Shows example text while the input is empty.
-                    required 
+                    required
                 />
 
                 <label htmlFor='password'>Password</label>
