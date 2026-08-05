@@ -1,419 +1,251 @@
 # PROJECT MANAGEMENT SYSTEM - COMPLETE SETUP GUIDE
 
-> Last Updated: 2026-07-31
+> Last Updated: 2026-08-05
 
----
+------------------------------------------------------------------------
 
 # TECHNOLOGY STACK
 
-Frontend
-- HTML
-- SCSS
-- JavaScript (ES6+)
-- React
-- Vite
+## Frontend
 
-Backend
-- PHP
-- REST API
+-   HTML
+-   SCSS
+-   JavaScript (ES6+)
+-   React
+-   Vite
 
-Infrastructure
-- Docker
+## Backend
 
-Version Control
-- Git
-- GitHub
+-   PHP
+-   REST API
+-   PDO PostgreSQL (`pdo_pgsql`)
 
-Database (Later)
-- MySQL
+## Infrastructure
 
----
+-   Docker
+-   Docker Compose
+
+## Database
+
+-   PostgreSQL 17
+-   pgAdmin 4
+
+## Version Control
+
+-   Git
+-   GitHub
+
+------------------------------------------------------------------------
 
 # REQUIRED SOFTWARE
 
 ## Git
 
-Purpose
-- Version Control
-- Team Collaboration
+Verify:
 
-Download
-https://git-scm.com/
-
-Verify
-
-```bash
+``` bash
 git --version
 ```
 
----
+------------------------------------------------------------------------
 
 ## Node.js (LTS)
 
-Purpose
-- Runs JavaScript outside the browser
-- Installs npm
+Verify:
 
-Download
-https://nodejs.org/
-
-Verify
-
-```bash
+``` bash
 node -v
 npm -v
 ```
 
----
+------------------------------------------------------------------------
 
 ## VS Code
 
-Download
+Recommended Extensions:
 
-https://code.visualstudio.com/
+-   Docker
+-   PostgreSQL
+-   GitLens
+-   ESLint
+-   Prettier
+-   Error Lens
+-   SCSS IntelliSense
+-   ES7+ React Snippets
 
-Recommended Extensions
-
-- Docker
-- GitLens
-- ESLint
-- Prettier
-- Error Lens
-- SCSS IntelliSense
-- ES7+ React Snippets
-- Auto Rename Tag
-- Path Intellisense
-
----
+------------------------------------------------------------------------
 
 ## Docker Desktop
 
-Purpose
+Verify:
 
-Runs containers for
+``` bash
+docker --version
+docker compose version
+```
 
-- React
-- PHP
-- MySQL (later)
+Runs:
 
-Download
+-   React
+-   PHP
+-   PostgreSQL
 
-https://docker.com/
+------------------------------------------------------------------------
 
-NOTE
+## pgAdmin 4
 
-Docker Desktop required WSL2 on Windows.
+Purpose:
 
-During our setup we enabled the required Windows features and restarted Windows.
+Visual interface for PostgreSQL.
 
-I DO NOT remember the exact PowerShell commands used because that part of the conversation was lost.
+Connection:
 
----
+``` text
+Host: localhost
+Port: 5432
+Database: project_management_system
+Username: admin
+Password: admin123
+```
+
+------------------------------------------------------------------------
 
 # PROJECT STRUCTURE
 
+``` text
 Project-Management-System/
 
-```text
 backend/
-│
-├── api/
-│   └── Dockerfile
-│
 frontend/
-│
-├── public/
-│
-├── src/
-│   ├── components/
-│   ├── pages/
-│   │   ├── home/
-│   │   └── index/
-│   │       ├── index.jsx
-│   │       └── index.scss
-│   │
-│   └── main.jsx
-│
-├── Dockerfile
-├── index.html
-├── package.json
-├── package-lock.json
-├── vite.config.js
-└── .gitignore
+
+database/
+├── 001_create_roles.sql
+├── 002_create_users.sql
+├── ...
 
 docker-compose.yml
 README.md
 .gitignore
 ```
 
----
+Each SQL file creates one database table.
 
-# WHY EACH FILE EXISTS
+------------------------------------------------------------------------
 
-## index.html
+# DOCKER COMPOSE
 
-Purpose
+The PostgreSQL service contains:
 
-The only HTML page.
+``` yaml
+environment:
+  POSTGRES_DB: project_management_system
+  POSTGRES_USER: <configured in docker-compose-yml>
+  POSTGRES_PASSWORD: <configured in docker-compose-yml>
 
-Contains
-
-```html
-<div id="root"></div>
+volumes:
+  - postgres_data:/var/lib/postgresql/data
+  - ./database:/docker-entrypoint-initdb.d
 ```
 
-React renders inside this div.
+The second volume tells PostgreSQL to execute every `.sql` file inside
+the `database` folder **only the first time** the database is created.
 
-Nothing else should live here besides metadata.
+------------------------------------------------------------------------
 
----
+# DATABASE WORKFLOW
 
-## main.jsx
+Current approach:
 
-Purpose
+One SQL file per table.
 
-Starts React.
+Example:
 
-Creates the React Root.
-
-Imports the main page.
-
-Should stay very small.
-
-Example
-
-```jsx
-import ReactDOM from "react-dom/client";
-import IndexPage from "./pages/index/index";
-
-ReactDOM.createRoot(document.getElementById("root")).render(
-    <IndexPage />
-);
+``` text
+001_create_roles.sql
+002_create_users.sql
+003_create_companies.sql
 ```
 
----
+For now, foreign keys will be added after all tables are created.
 
-## index.jsx
+------------------------------------------------------------------------
 
-Purpose
+# FIRST PROJECT SETUP
 
-The actual page component.
+Run:
 
-The function name DOES NOT have to be App.
-
-These are all valid:
-
-```jsx
-function App() {}
-function Home() {}
-function IndexPage() {}
-function Dashboard() {}
+``` bash
+docker compose up -d --build
 ```
 
-React only cares about what you export and import.
+Docker will:
 
-Example
+-   Build frontend
+-   Build backend
+-   Create PostgreSQL
+-   Create the database
+-   Execute every SQL file inside the `database` folder
 
-```jsx
-export default IndexPage;
+------------------------------------------------------------------------
+
+# DAILY WORKFLOW
+
+## Only frontend/backend changed
+
+``` bash
+git pull
+docker compose up -d --build
 ```
 
----
+## Database schema changed
 
-## SCSS
-
-Each page should own its own SCSS.
-
-Example
-
-```text
-pages/
-
-home/
-    index.jsx
-    index.scss
-
-login/
-    index.jsx
-    index.scss
+``` bash
+git pull
+docker compose down -v
+docker compose up -d --build
 ```
 
----
+`-v` deletes the PostgreSQL volume so Docker recreates the database from
+the latest SQL files.
 
-## Components
-
-Reusable UI.
-
-Example
-
-```text
-components/
-
-Navbar/
-Sidebar/
-Button/
-Modal/
-Card/
-```
-
-Components can be imported into any page.
-
----
-
-# REACT FLOW
-
-Browser
-
-↓
-
-index.html
-
-↓
-
-<div id="root">
-
-↓
-
-main.jsx
-
-↓
-
-ReactDOM.createRoot()
-
-↓
-
-<Page />
-
-↓
-
-Components
-
-↓
-
-Rendered HTML
-
----
-
-# VITE
-
-Purpose
-
-Development server.
-
-Benefits
-
-- Fast startup
-- Hot Reload
-- Bundling
-- Modern React support
-
-Install
-
-```bash
-npm install react react-dom
-npm install -D vite @vitejs/plugin-react
-```
-
-Run
-
-```bash
-npm run dev
-```
-
-Open
-
-http://localhost:5173
-
----
+------------------------------------------------------------------------
 
 # GIT WORKFLOW
 
-Before starting work
+Before work:
 
-```bash
+``` bash
 git pull
 ```
 
-After finishing
+After work:
 
-```bash
+``` bash
 git add .
 git commit -m "Meaningful message"
 git push
 ```
 
-If package.json changes
+------------------------------------------------------------------------
 
-Everyone runs
+# IMPORTANT NOTES
 
-```bash
-npm install
-```
+-   PostgreSQL executes initialization SQL files **only once**.
+-   SQL files run alphabetically.
+-   Keep one SQL file per table.
+-   During development it is fine to recreate the database.
+-   Later the project will use migrations instead of deleting the
+    database.
 
----
+------------------------------------------------------------------------
 
-# .gitignore
+# CURRENT STATUS
 
-Should include
-
-```gitignore
-node_modules/
-dist/
-.env
-.vscode/
-```
-
-Never upload
-
-- node_modules
-- dist
-
----
-
-# DOCKER
-
-Current Status
-
-✓ Dockerfiles created
-
-✓ docker-compose.yml created
-
-Configuration still needs to be completed.
-
----
-
-# THINGS I REMEMBER 100%
-
-✓ Git workflow
-
-✓ React structure
-
-✓ Vite installation
-
-✓ npm installation
-
-✓ localhost:5173 working
-
-✓ Project folder structure
-
-✓ Why main.jsx exists
-
-✓ Why index.html only has #root
-
-✓ Components vs Pages
-
-✓ React + PHP + REST + Docker stack
-
----
-
-# THINGS I DO NOT REMEMBER 100%
-
-Because part of the conversation was lost.
-
-- Exact WSL installation commands
-- Exact Windows Feature checklist
-- Exact Docker Desktop setup sequence
-- Exact PowerShell commands used
-- Anything completed with Google AI after our conversation ended
-
-I will NOT guess these.
+-   ✅ Docker configured
+-   ✅ PostgreSQL running in Docker
+-   ✅ pgAdmin connected
+-   ✅ Automatic database initialization working
+-   ✅ Users table created
+-   ✅ Roles table created
+-   ✅ New developers can clone the project and create the same database
+    on first run
