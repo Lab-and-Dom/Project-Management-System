@@ -9,9 +9,19 @@ export default function RenderLoginPage() {
     // email contains, setemail changes, same for password and setpassword
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
 
-    const handleSubmit = (credentials) => {
-        credentials.preventDefault(); // stops the page from refreshing
+    const handleSubmit = (event) => {
+        event.preventDefault();
+
+        setError('');
+        if (!email || !password) {
+            setError('Please enter both email and password.');
+            return;
+        }
+        // only here for testing, will replace when backend exists
+        console.log('Email:', email);
+        console.log('Password:', password);
     };
 
     // another const later to connect to backend
@@ -28,23 +38,31 @@ export default function RenderLoginPage() {
                 <label htmlFor='email'>Email</label>
                 <input
                     id='email'
+                    name='email'
                     type='email'
                     value={email}
                     onChange={(credentials) => setEmail(credentials.target.value)}
-                    placeholder='you@example.com' //Shows example text while the input is empty.
-                    required
+                    placeholder='you@example.com'
+                    autoComplete='email'
+                    
                 />
 
                 <label htmlFor='password'>Password</label>
                 <input
                     id='password'
-                    type='password' //hides the password,doesnt encrypt it so still need backend for saftez
+                    name='password'
+                    type='password'
                     value={password}
                     onChange={(credentials) => setPassword(credentials.target.value)}
                     placeholder='••••••••'
-                    required
+                    autoComplete='current-password'
+                    
                 />
-
+                {error && (
+                    <p className='login-error'>
+                    {error}
+                    </p>
+                )}
                 <button type='submit'>Sign in</button>
 
                 <p className='login-link-row'>
