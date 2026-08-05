@@ -10,8 +10,8 @@ export default function RenderLoginPage() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
-    const handleSubmit = (credentials) => {
-        credentials.preventDefault(); // stops the page from refreshing
+    const handleSubmit = (event) => {
+        event.preventDefault();
     };
 
     // another const later to connect to backend
@@ -31,14 +31,14 @@ export default function RenderLoginPage() {
                     type='email'
                     value={email}
                     onChange={(credentials) => setEmail(credentials.target.value)}
-                    placeholder='you@example.com' //Shows example text while the input is empty.
+                    placeholder='you@example.com'
                     required
                 />
 
                 <label htmlFor='password'>Password</label>
                 <input
                     id='password'
-                    type='password' //hides the password,doesnt encrypt it so still need backend for saftez
+                    type='password'
                     value={password}
                     onChange={(credentials) => setPassword(credentials.target.value)}
                     placeholder='••••••••'
