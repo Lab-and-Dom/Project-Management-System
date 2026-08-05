@@ -44,7 +44,7 @@ export default function RenderLoginPage() {
                     onChange={(credentials) => setEmail(credentials.target.value)}
                     placeholder='you@example.com'
                     autoComplete='email'
-                    required
+                    
                 />
 
                 <label htmlFor='password'>Password</label>
@@ -56,7 +56,7 @@ export default function RenderLoginPage() {
                     onChange={(credentials) => setPassword(credentials.target.value)}
                     placeholder='••••••••'
                     autoComplete='current-password'
-                    required
+                    
                 />
                 {error && (
                     <p className='login-error'>
