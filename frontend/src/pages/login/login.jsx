@@ -32,6 +32,10 @@ export default function RenderLoginPage() {
     return (
         <div className='login-page'>
             <form className='login-card' onSubmit={handleSubmit}>
+                <Link to='/' className='return-button'>
+                    <span className='arrow-icon'>←</span>
+                    <span className='return-text'>Return</span>
+                </Link>
                 <h1>Login</h1>
                 <p>Enter your credentials.</p>
 
@@ -44,7 +48,7 @@ export default function RenderLoginPage() {
                     onChange={(credentials) => setEmail(credentials.target.value)}
                     placeholder='you@example.com'
                     autoComplete='email'
-                    
+
                 />
 
                 <label htmlFor='password'>Password</label>
@@ -56,11 +60,11 @@ export default function RenderLoginPage() {
                     onChange={(credentials) => setPassword(credentials.target.value)}
                     placeholder='••••••••'
                     autoComplete='current-password'
-                    
+
                 />
                 {error && (
                     <p className='login-error'>
-                    {error}
+                        {error}
                     </p>
                 )}
                 <button type='submit'>Sign in</button>
