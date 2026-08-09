@@ -1,3 +1,39 @@
+<?php // has to be HERE AT THE TOP
+session_start();
+
+if (isset($_POST['login'])) {
+
+  if (!empty($_POST['username'] && $_POST['password'])) {
+
+    $_SESSION['username'] = $_POST['username'];
+    $_SESSION['password'] = $_POST['password'];
+
+    header("Location: /php-home-practice.php");
+    exit;
+  } else {
+    echo 'Missing credentials';
+  }
+}
+?>
+
+<?php
+//has to be HERE AT THE TOP
+// setcookie('fav_food', 'pizza', time() + (86400 * 2), '/'); // ACTUAL PHP PARAMS: key, value, expiration time / options, file path, domain, secure, httponly
+// setcookie('fav_drink', 'coffee', time() + (86400 * 3), '/'); // time() - 0 to TEST IF IT WORKS
+// setcookie('fav_dessert', 'ice cream', time() + (86400 * 4), '/');
+
+// foreach ($_COOKIE as $key => $value) {
+//   echo "{$key} = {$value} <br>";
+// }
+
+// if (isset($_COOKIE['fav_food'])) {
+//   echo "buy some {$_COOKIE['fav_food']} !!!";
+// } else {
+//   echo 'I dont know your favourite food';
+// }
+?>
+
+
 <!-- TO OPEN PHP CHANGE PORT IN THE URL TO 8000 LIKE http://localhost:8000/php-practice.php (to find easier: how to open php, why can i see php, php no loading) -->
 <!-- TO USE PHP VARIABLES WITH STRINGS, USE "" NOT '', IT MATTERS -->
 
@@ -56,9 +92,235 @@
     <input type="text" name="country">
     <input type="submit">
   </form> -->
+
+  <!-- <form action="php-practice.php" method="post">
+    <label>Username:</label>
+    <input type="text" name="name">
+    <label>Password:</label>
+    <input type="password" name="password">
+    <input type="submit" name="login" value="log in">
+  </form> -->
+
+  <!-- <form action="php-practice.php" method="post"> NAME IN RADIO IS REQUIRED TO BE THE SAME IF YOU WANT TO SELECT ONLY 1 IN THE SAME TOPIC 
+    <input type="radio" name="credit_card" value="Visa"> Visa <br>
+    <input type="radio" name="credit_card" value="MasterCard"> MasterCard <br>
+    <input type="radio" name="credit_card" value="American Express"> American Express <br>
+    <input type="submit" name="confirm" value="Confirm">
+  </form> -->
+
+  <!-- <form action="php-practice.php" method="post">
+    <input type="checkbox" name="foods[]" value="Pizza"> Pizza <br>
+    <input type="checkbox" name="foods[]" value="Burger"> Burger <br>
+    <input type="checkbox" name="foods[]" value="Hotdog"> Hotdog <br>
+    <input type="checkbox" name="foods[]" value="Taco"> Taco <br>
+    <input type="submit" name="submit">
+  </form> -->
+
+  <!-- <form action="php-practice.php" method="post">
+    username: <br>
+    <input type="text" name="username"> <br>
+    <input type="text" name="age"> <br>
+    <input type="text" name="email"> <br>
+    <input type="submit" name="login" value="Log in"> <br>
+  </form> -->
+
+  <form action="php-practice.php" method="post">
+    username: <br>
+    <input type="text" name="username"> <br>
+    <input type="password" name="password"> <br>
+    <input type="submit" name="login" value="Log in"> <br>
+  </form>
 </body>
 
 </html>
+
+<?php
+
+?>
+
+<?php
+// sanitization, protection (CTRL + F)
+// if (isset($_POST['login'])) {
+//   //$_username = $_POST['username']; // unsafe
+//   // $username = filter_input(INPUT_POST, 'username', FILTER_SANITIZE_SPECIAL_CHARS);
+//   // $age = filter_input(INPUT_POST, 'age', FILTER_SANITIZE_NUMBER_INT);
+//   // $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
+
+//   // echo "Hello {$username} <br>";
+//   // echo "You are {$age} <br>";
+//   // echo "{$email} <br>";
+
+//   $age = filter_input(INPUT_POST, 'age', FILTER_VALIDATE_INT);
+//   $email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
+
+//   if (empty($age)) {
+//     echo 'that age isnt valid <br>';
+//   } else {
+//     echo "{$age} IS valid <br>";
+//   }
+
+//   if (empty($email)) {
+//     echo 'that email isnt valid <br>';
+//   } else {
+//     echo "{$email} IS valid <br>";
+//   }
+// }
+?>
+
+<?php
+// useful php string methods (CTRL + F )
+// $username = 'Dominyk ';
+// $username = array('Dominyk', 'The', 'Tester');
+// $phone = '123-456-789';
+
+// $username = strtoupper($username);
+// $username = strtolower($username);
+// $username = trim($username);
+// $username = str_pad($username, 20, 0);
+// $username = str_replace('-', '', $phone);
+// $username = str_shuffle($username);
+// $equals = strcmp($username, ' Dominyk ');
+// $count = strlen($phone);
+// $index = strpos($phone, '-');
+// $firstname = substr($username, 0, 3);
+// $lastname = substr($username, 4, 7);
+// $fullname = explode(" ", $username);
+// $username = implode('-', $username);
+
+//echo $username;
+
+// foreach ($fullname as $name) {
+//   echo $name . "<br>";
+// }
+?>
+
+<?php
+// function hypotenuse(int $a, float $b)
+// {
+//   $c = sqrt($a ** 2 + $b ** 2);
+//   return $c;
+// }
+
+// echo hypotenuse(4, 5);
+
+// function is_even($number)
+// {
+//   return $number % 2;
+// }
+
+// echo is_even(10);
+
+// function happy_birthday($first_name, $age)
+// {
+//   echo 'Happy birthday to you <br>';
+//   echo 'Happy birthday to you <br>';
+//   echo 'Happy birthday to you <br>';
+//   echo "And a happy new year {$first_name}, you are {$age} <br><br>";
+
+// }
+
+// happy_birthday('Spongebob', 30);
+?>
+
+<?php
+// if (isset($_POST["submit"])) {
+
+//   $foods = $_POST['foods'];
+//   echo $foods[0];
+
+//   foreach ($foods as $food) {
+//     echo "{$food} <br>";
+//   }
+// }
+
+// if (isset($_POST['submit'])) {
+
+//   if (isset($_POST['pizza'])) {
+//     echo 'you like Pizza <br>';
+//   }
+
+//   if (isset($_POST['burger'])) {
+//     echo 'you like burger <br>';
+//   }
+
+//   if (isset($_POST['hotdog'])) {
+//     echo 'you like hotdog <br>';
+//   }
+
+//   if (isset($_POST['taco'])) {
+//     echo 'you like taco <br>';
+//   }
+
+//   if (empty($_POST['pizza'])) {
+//     echo 'you dont like Pizza <br>';
+//   }
+
+//   if (empty($_POST['burger'])) {
+//     echo 'you dont like burger <br>';
+//   }
+
+//   if (empty($_POST['hotdog'])) {
+//     echo 'you dont like hotdog <br>';
+//   }
+
+//   if (empty($_POST['taco'])) {
+//     echo 'you dont like taco <br>';
+//   }
+// }
+?>
+
+<?php
+// if (isset($_POST['confirm'])) {
+
+//   $credit_card = null;
+
+//   if (isset($_POST['credit_card'])) {
+//     $credit_card = $_POST['credit_card'];
+//   }
+
+//   switch ($credit_card) {
+//     case 'Visa':
+//       echo 'You selected Visa';
+//       break;
+//     case 'MasterCard':
+//       echo 'You selected MasterCard';
+//       break;
+//     case 'American Express':
+//       echo 'You selected American Express';
+//       break;
+//     default:
+//       echo 'Please make a selection';
+//       break;
+//   }
+// }
+?>
+
+<?php
+// if (isset($_POST["login"])) {
+//   $username = $_POST["name"];
+//   $password = $_POST["password"];
+
+//   if (empty($username)) {
+//     echo 'Username is missing';
+//   } else if (empty($password)) {
+//     echo "password is missing";
+//   } else {
+//     echo "Hello {$username}";
+//   }
+// }
+
+// foreach ($_POST as $key => $value) {
+//   echo "{$key} = {$value} <br>";
+// }
+
+// $username = null;
+
+// if (empty($username)) {
+//   echo 'this variable is empty';
+// } else {
+//   echo 'this variable is not empty'; // only way to make sure its unset is to make it 'null'
+// }
+?>
 
 <?php
 // $capitals = array("USA" => "WASHINGTON", "JAPAN" => "KYOTO", "SOUTH KOREA" => "SEOUL", "INDIA" => "NEW DELHI");
@@ -91,7 +353,6 @@
 ?>
 
 <?php
-
 // $nums = array(1, 2, 3, 4, 5);
 // array_push($nums, 6, 7, 8);
 // array_pop($nums); // remove last digit
@@ -191,6 +452,7 @@
 // echo "Area = {$area}cm^2 <br>";
 // echo "Volume = {$volume}cm^3 <br>";
 
+// include(); //html insertion
 ?>
 
 <?php // PHP/HTML/HELP/ASSIST/VARIABLES (CTRL + F later to find again)
