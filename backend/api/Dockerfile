@@ -2,8 +2,7 @@
 FROM php:8.2-apache
 
 # Install PostgreSQL libraries
-RUN apt-get update && apt-get install -y \
-    libpq-dev
+RUN apt-get update && apt-get install -y libpq-dev
 
 # Install PHP PostgreSQL extensions
 RUN docker-php-ext-install pdo pdo_pgsql pgsql

@@ -1,8 +1,8 @@
 <?php
-session_start();
+// session_start();
 ?>
 
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -18,14 +18,14 @@ session_start();
   </form>
 </body>
 
-</html>
+</html> -->
 
 <?php
-echo $_SESSION["username"] . "<br>";
-echo $_SESSION['password'] . "<br>";
+// echo $_SESSION["username"] . "<br>";
+// echo $_SESSION['password'] . "<br>";
 
-if (isset($_POST['logout'])) {
-  session_destroy();
-  header("Location: php-practice.php");
-}
+// if (isset($_POST['logout'])) {
+//   session_destroy();
+//   header("Location: php-practice.php");
+// }
 ?>

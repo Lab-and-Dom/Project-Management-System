@@ -1,19 +1,19 @@
 <?php // has to be HERE AT THE TOP
 session_start();
 
-if (isset($_POST['login'])) {
+// if (isset($_POST['login'])) {
 
-  if (!empty($_POST['username'] && $_POST['password'])) {
+//   if (!empty($_POST['username'] && $_POST['password'])) {
 
-    $_SESSION['username'] = $_POST['username'];
-    $_SESSION['password'] = $_POST['password'];
+//     $_SESSION['username'] = $_POST['username'];
+//     $_SESSION['password'] = $_POST['password'];
 
-    header("Location: /php-home-practice.php");
-    exit;
-  } else {
-    echo 'Missing credentials';
-  }
-}
+//     header("Location: /php-home-practice.php");
+//     exit;
+//   } else {
+//     echo 'Missing credentials';
+//   }
+// }
 ?>
 
 <?php
@@ -124,10 +124,23 @@ if (isset($_POST['login'])) {
     <input type="submit" name="login" value="Log in"> <br>
   </form> -->
 
-  <form action="php-practice.php" method="post">
+  <!-- <form action="php-practice.php" method="post">
     username: <br>
     <input type="text" name="username"> <br>
     <input type="password" name="password"> <br>
+    <input type="submit" name="login" value="Log in"> <br>
+  </form> -->
+
+  <!-- <form action="<?php // htmlspecialchars($_SERVER["PHP_SELF"]) 
+                      ?>" method="post">
+    username: <br>
+    <input type="text" name="username"> <br>
+    <input type="submit" name="login" value="Log in"> <br>
+  </form> -->
+
+  <form action="<?php htmlspecialchars($_SERVER["PHP_SELF"]) ?>" method="post">
+    username: <br>
+    <input type="text" name="username"> <br>
     <input type="submit" name="login" value="Log in"> <br>
   </form>
 </body>
@@ -135,6 +148,29 @@ if (isset($_POST['login'])) {
 </html>
 
 <?php
+
+?>
+
+<?php // hashing
+// $password = 'chickenwhatever123';
+
+// $hash = password_hash($password, PASSWORD_DEFAULT);
+
+// if (password_verify('chickenwhatever123', $hash)) { // you do this with actual get or whatever from database and not simple var
+//   echo 'You are logged in';
+// } else {
+//   echo 'wrong password';
+// }
+?>
+
+<?php //server super global variable
+// foreach ($_SERVER as $key => $value) { // Display all server variables to inspect available server information
+//   echo "{$key} = {$value} <br>";
+// }
+
+// if ($_SERVER["REQUEST_METHOD"] == "POST") {
+//   echo 'hello';
+// }
 
 ?>
 
