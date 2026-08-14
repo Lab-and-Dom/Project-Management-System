@@ -1,6 +1,6 @@
 <?php
 
-$connection = pg_connect(
+$connection = pg_connect( // all envs are in dockerfile and used like this for safety reasons
   "host=" . getenv('DB_HOST') .
     " dbname=" . getenv('DB_NAME') .
     " user=" . getenv('DB_USER') .
@@ -21,24 +21,31 @@ $username = "testuser";
 $password = 'testpassword123';
 $hashPassword = password_hash($password, PASSWORD_DEFAULT);
 
+$name2 = 'user2name';
+$surname2 = "user2surname";
+$email2 = "user2@tester.test";
+$username2 = "user2username";
+$password2 = 'user2password';
+$hashPassword2 = password_hash($password2, PASSWORD_DEFAULT);
+
 
 // TEST IF USER ALREADY EXIST
-
 $checkQuery = "
-    SELECT id
+    SELECT id, username
     FROM users
-    WHERE username = $1
+    WHERE username = 'user2name'
 ";
 
-$checkResult = pg_query_params(
+$checkResult = pg_query(
   $connection,
-  $checkQuery,
-  [$username]
+  $checkQuery
 );
 
 if (pg_num_rows($checkResult) > 0) {
 
-  echo 'User already exists';
+  $user = pg_fetch_assoc($checkResult);
+
+  echo "User already exists - {$username}";
 } else {
 
   $query = "
@@ -60,20 +67,20 @@ if (pg_num_rows($checkResult) > 0) {
     $connection,
     $query,
     [
-      $name,
-      $surname,
-      $email,
+      $name2,
+      $surname2,
+      $email2,
       '1990-01-01',
       'other',
-      $username,
-      $hashPassword,
+      $username2,
+      $hashPassword2,
       'default.jpg',
       'active'
     ]
   );
 
   if ($result) {
-    echo 'User inserted successfully';
+    echo "User inserted successfully {$username} ";
   } else {
     echo 'Error in inserting user';
   }
