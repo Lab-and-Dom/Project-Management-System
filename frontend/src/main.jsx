@@ -11,9 +11,11 @@ import RenderIndex, { TestRootInsertion } from './pages/index/index.jsx'; // the
 import RenderHome, { HomeTestRootInsertion } from './pages/home/home.jsx';
 import RenderLoginPage from './pages/login/login.jsx';
 import RenderAboutPage from './pages/about/about.jsx';
+import RenderJsonPractice from './json-practice.jsx';
 
 import "./main.scss"; // ONLY FOR GLOBAL CSS
 
+// This is require for a page to RENDER, without adding the function through ROUTE, no page will ever show up
 // The index-root always stays the same since its only running on 1 html file the WHOLE time, never changes
 ReactDOM.createRoot(document.getElementById("index-root")).render(
     <BrowserRouter>
@@ -21,6 +23,7 @@ ReactDOM.createRoot(document.getElementById("index-root")).render(
             <Route path='/' element={<RenderIndex />} />
             <Route path='/home' element={<RenderHome />} />
             <Route path='/login' element={<RenderLoginPage />} />
+            <Route path='/json' element={<RenderJsonPractice />} />
         </Routes>
     </BrowserRouter>
 );
