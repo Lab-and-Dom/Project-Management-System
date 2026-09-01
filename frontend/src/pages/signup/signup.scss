@@ -122,6 +122,17 @@
       }
     }
 
+    .gender-form {
+
+      .gender-male,
+      .gender-female {
+        display: flex;
+        width: 10px;
+        background-color: white !important;
+      }
+    }
+
+
     //play around with it,see what looks best
     .signup-error {
       margin-bottom: 14px;

@@ -14,3 +14,8 @@ All project planning is done on lucid app and can be viewed on:
   add a function to check for a user
 
   checkforuser(table, id) {};
+
+> 2026/09/01
+
+  at some point when user creation, login and signup are both working and account systems work, add a "Finish creating your account" for number, pfp, credit card (even if fake for a lil bit), so on
+

@@ -71,7 +71,7 @@ export default function RenderSignUpPage() {
                 <h1>Sign Up</h1>
                 <p>Enter your credentials.</p>
 
-                <label htmlFor='email'>Name</label>
+                <label htmlFor='name'>Name</label>
                 <input
                     id='name'
                     name='name'
@@ -80,19 +80,31 @@ export default function RenderSignUpPage() {
                     onChange={(credentials) => setName(credentials.target.value)}
                     placeholder='John'
                     autoComplete='name'
-
+                    required
                 />
 
-                <label htmlFor='Surname'>Surname</label>
+                <label htmlFor='surname'>Surname</label>
                 <input
-                    id='email'
-                    name='email'
-                    type='email'
-                    value={email}
-                    onChange={(credentials) => setEmail(credentials.target.value)}
-                    placeholder='you@example.com'
-                    autoComplete='email'
+                    id='surname'
+                    name='surname'
+                    type='text'
+                    value={surname}
+                    onChange={(credentials) => setSurname(credentials.target.value)}
+                    placeholder='Smith'
+                    autoComplete='surname'
+                    required
+                />
 
+                <label htmlFor='username'>Username</label>
+                <input
+                    id='username'
+                    name='username'
+                    type='text'
+                    value={username}
+                    onChange={(credentials) => setUsername(credentials.target.value)}
+                    placeholder='Smithy001'
+                    autoComplete='username'
+                    required
                 />
 
                 <label htmlFor='email'>Email</label>
@@ -104,32 +116,7 @@ export default function RenderSignUpPage() {
                     onChange={(credentials) => setEmail(credentials.target.value)}
                     placeholder='you@example.com'
                     autoComplete='email'
-
-                />
-
-                <label htmlFor='email'>Email</label>
-                <input
-                    id='email'
-                    name='email'
-                    type='email'
-                    value={email}
-                    onChange={(credentials) => setEmail(credentials.target.value)}
-                    placeholder='you@example.com'
-                    autoComplete='email'
-
-                />
-
-
-                <label htmlFor='email'>Email</label>
-                <input
-                    id='email'
-                    name='email'
-                    type='email'
-                    value={email}
-                    onChange={(credentials) => setEmail(credentials.target.value)}
-                    placeholder='you@example.com'
-                    autoComplete='email'
-
+                    required
                 />
 
                 <label htmlFor='password'>Password</label>
@@ -141,8 +128,49 @@ export default function RenderSignUpPage() {
                     onChange={(credentials) => setPassword(credentials.target.value)}
                     placeholder='••••••••'
                     autoComplete='current-password'
-
+                    required
                 />
+
+                <label htmlFor='date_of_birth'>Date of Birth</label>
+                <input
+                    id='date_of_birth'
+                    name='date_of_birth'
+                    type='date'
+                    value={date_of_birth}
+                    onChange={(credentials) => setDate_of_birth(credentials.target.value)}
+                    placeholder='2000-01-01'
+                    required
+                />
+
+                <label htmlFor='gender'>Gender</label>
+
+                <form id='gender-form'>
+                    <label htmlfor='Male'>Male</label>
+                    <input type='radio' id='gender-male' name='gender' value='Male' />
+
+                    <label htmlfor='Female'>Female</label>
+                    <input type='radio' id='gender-female' name='gender' value='Female' />
+
+                    <label htmlfor='Other'>Other</label>
+                    <input
+                        id='gender-other'
+                        name='gender'
+                        type='text'
+                        value={gender}
+                        onChange={(credentials) => setGender(credentials.target.value)}
+                        placeholder='Please specify your gender.'
+                    />
+                </form>
+
+                <label
+                    id='created_at'
+                    name='created_at'
+                    type='datetime-local'
+                    value={created_at}
+                    onChange={(credentials) => setCreated_at(credentials.target.value)}
+                    required
+                />
+
                 {error && (
                     <p className='signup-error'>
                         {error}
