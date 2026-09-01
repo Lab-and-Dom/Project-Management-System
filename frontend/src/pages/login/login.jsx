@@ -11,20 +11,36 @@ export default function RenderLoginPage() {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
 
         setError('');
+
         if (!email || !password) {
             setError('Please enter both email and password.');
             return;
         }
-        // only here for testing, will replace when backend exists
-        console.log('Email:', email);
-        console.log('Password:', password);
-    };
 
-    // another const later to connect to backend
+        const response = await fetch(
+            'http://localhost:8000/login.php',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            }
+        );
+
+
+
+        const text = await response.text();
+
+        console.log(text);
+    };
 
     // container for the whole login page
     // onsubmit better than onclick, also works with enter

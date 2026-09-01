@@ -37,7 +37,14 @@ $bp-tablet: 768px; // duplicated here since this file compiles separately from m
     background: linear-gradient(0.43turn, var(--floating-banner-border-main), var(--floating-banner-border-secondary), var(--floating-banner-border-third));
     border-radius: 18px;
     z-index: 1;
-    box-shadow: 0 0 10px var(--floating-banner-glow-light), 0 0 25px var(--floating-banner-glow-middle), 0 0 30px var(--floating-banner-glow-dark);
+    --glow-sm: clamp(6px, 1.5vw, 10px);
+    --glow-md: clamp(14px, 3vw, 25px);
+    --glow-lg: clamp(18px, 4vw, 30px);
+
+    box-shadow:
+      0 0 var(--glow-sm) var(--floating-banner-glow-light),
+      0 0 var(--glow-md) var(--floating-banner-glow-middle),
+      0 0 var(--glow-lg) var(--floating-banner-glow-dark);
   }
 
   .floating-banner {

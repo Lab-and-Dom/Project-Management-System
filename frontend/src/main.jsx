@@ -9,6 +9,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 // Each Route maps a URL path to a page component.
 import RenderIndex, { TestRootInsertion } from './pages/index/index.jsx'; // the TestRootInsertion is a default export and the Index is a regular export. The brackets help you verify what they are.
 import RenderHome, { HomeTestRootInsertion } from './pages/home/home.jsx';
+import RenderSignUpPage from './pages/signup/signup.jsx';
 import RenderLoginPage from './pages/login/login.jsx';
 import RenderAboutPage from './pages/about/about.jsx';
 import RenderJsonPractice from './json-practice.jsx';
@@ -24,6 +25,8 @@ ReactDOM.createRoot(document.getElementById("index-root")).render(
             <Route path='/home' element={<RenderHome />} />
             <Route path='/login' element={<RenderLoginPage />} />
             <Route path='/json' element={<RenderJsonPractice />} />
+            <Route path='/signup' element={<RenderSignUpPage />} />
+            <Route path='/about' element={<RenderAboutPage />} />
         </Routes>
     </BrowserRouter>
 );
